@@ -1,5 +1,4 @@
 // Find the phone and the score on the page
-const phone = document.querySelector("#phone");
 const scoreText = document.querySelector("#score");
 const timeText = document.querySelector("#time");
 const message = document.querySelector("#message");
@@ -10,34 +9,6 @@ let score = 0;
 
 // Set time to 30 seconds
 let timeLeft = 30;
-
-// Is it a phone right now or a calculator?
-let isPhone = true;
-
-// Jump to a random spot
-function movePhone() {
-    phone.style.left = Math.random() * 80 + "%";
-    phone.style.top = 20 + Math.random() * 60 + "%";
-    isPhone = Math.random() < 0.7;
-
-    if (isPhone) {
-        phone.textContent = "📱";
-    } else {
-        phone.textContent = "🧮";
-    }
-}
-
-// When the phone is clicked, add 1 and show it
-phone.addEventListener("click", () => {
-    if (isPhone) {
-        score = score + 1;
-    } else {
-        score = score - 3;
-    }
-
-    scoreText.textContent = score;
-    movePhone();  
-});
 
 // The two timers, created fresh each round
 let mover;
@@ -51,10 +22,9 @@ function startGame() {
     timeText.textContent = timeLeft;
     message.textContent = "";
 
-    phone.style.display = "block";
     startButton.style.display = "none";
 
-    mover = setInterval(movePhone, 1000);
+    mover = setInterval(addItem, 350);
     countdown = setInterval(tick, 1000);
 }
 
@@ -65,7 +35,7 @@ function tick() {
     if (timeLeft === 0) {
         clearInterval(countdown);
         clearInterval(mover);
-        phone.style.display = "none";
+        classroom.textContent = "";
         message.textContent = `Time's up! You scored ${score} points.`;
         startButton.style.display = "block";
         startButton.textContent = "Play Again";
@@ -74,3 +44,32 @@ function tick() {
 
 // Start the game when the button is clicked
 startButton.addEventListener("click", startGame);
+
+// The box that holds the new phones
+const classroom = document.querySelector("#classroom");
+
+// Make a new phone and put it in the classroom
+function addItem() {
+    const isPhone = Math.random() < 0.7;
+    const item = document.createElement("button");   // make a button
+    item.className = "item";                         // give it the .item style
+    item.textContent = isPhone ? "📱" : "🧮";         // put a phone or calculator on it
+    item.style.left = Math.random() * 80 + "%";      // random spot across
+    item.style.top = 20 + Math.random() * 60 + "%";  // random spot down
+    // when this phone is clicked
+    item.addEventListener("click", () => {
+        if (isPhone) {
+            score = score + 1;
+        } else {
+            score = score - 3;
+        }
+        scoreText.textContent = score;
+        item.remove();                                  // remove it from the page
+    });
+    classroom.append(item);                          // put it on the page
+
+    // Disappear after 0.9 seconds
+    setTimeout(() => {
+        item.remove();
+    }, 900);
+}

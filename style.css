@@ -14,18 +14,6 @@ h1 {
   color: #ffd966;
 }
 
-/* The phone (or calculator) */
-#phone {
-  position: absolute;
-  top: 40%;
-  left: 40%;
-  font-size: 60px;
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
 /* The start button */
 #start {
   background-color: #8fd3ff;
@@ -45,4 +33,13 @@ h1 {
   font-size: 20px;
   margin-top: 20px;
   color: #00e5ff;
+}
+
+/* Every phone and calculator made by JavaScript */
+.item {
+  position: absolute;
+  font-size: 60px;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
