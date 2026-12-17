@@ -1,0 +1,48 @@
+/* The whole page */
+body {
+  background-color: #1f3b2d;
+  color: #f4f1e8;
+  font-family: Verdana, sans-serif;
+  font-size: 18px;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* The main heading */
+h1 {
+  color: #ffd966;
+}
+
+/* The phone (or calculator) */
+#phone {
+  position: absolute;
+  top: 40%;
+  left: 40%;
+  font-size: 60px;
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* The start button */
+#start {
+  background-color: #8fd3ff;
+  color: #1f3b2d;
+  font-size: 18px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#start:hover {
+  background-color: #eeff05;
+}
+
+#message {
+  font-size: 20px;
+  margin-top: 20px;
+  color: #00e5ff;
+}
